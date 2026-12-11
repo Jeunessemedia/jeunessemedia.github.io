@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newsletter Jeunesse Média : l'actu de la semaine en 5 minutes</title>
+<meta name="description" content="Chaque lundi à midi, l'essentiel de l'actu dans ta boîte mail. Gratuit.">
+<link rel="icon" href="logo-blanc.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap">
+<style>
+  :root { --bleu:#003FB0; --bleu-fonce:#002A78; --encre:#0B1530; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Montserrat, Arial, sans-serif; background:var(--bleu); color:var(--encre); min-height:100vh; }
+  .page { max-width:520px; margin:0 auto; min-height:100vh; background:var(--bleu); position:relative; overflow:hidden; }
+  header { display:flex; align-items:center; justify-content:center; gap:12px; padding:22px 20px 18px; }
+  header img { width:44px; height:44px; }
+  header span { color:#fff; font-weight:800; letter-spacing:.14em; font-size:17px; }
+  .photo { position:relative; height:250px; background:url(photo.jpg) 62% 30% / cover no-repeat; }
+  .photo::after { content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(0,63,176,.45) 0%, rgba(0,63,176,0) 25%, rgba(0,63,176,0) 60%, var(--bleu) 100%); }
+  .carte { position:relative; margin:-70px 16px 0; background:#fff; border-radius:22px; padding:28px 22px 26px;
+    box-shadow:0 18px 40px rgba(0,20,70,.35); z-index:2; }
+  .badge { display:inline-block; background:#EAF0FF; color:var(--bleu); font-weight:800; font-size:11.5px; letter-spacing:.08em;
+    text-transform:uppercase; padding:7px 12px; border-radius:999px; }
+  h1 { font-size:29px; line-height:1.18; font-weight:900; margin:16px 0 12px; }
+  h1 mark { background:var(--bleu); color:#fff; padding:0 8px; border-radius:6px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+  .intro { font-size:15.5px; line-height:1.55; color:#3A4560; font-weight:500; }
+  ul { list-style:none; margin:20px 0 22px; display:grid; gap:12px; }
+  li { display:flex; gap:12px; align-items:flex-start; font-size:15px; line-height:1.4; font-weight:600; }
+  li b { flex:none; width:26px; height:26px; border-radius:50%; background:var(--bleu); color:#fff; font-size:13px;
+    display:flex; align-items:center; justify-content:center; font-weight:800; margin-top:-2px; }
+  label.champ { display:block; font-weight:700; font-size:14px; margin-bottom:8px; }
+  input[type=email] { width:100%; font:inherit; font-size:17px; padding:16px 16px; border:2px solid #D5DCEB; border-radius:14px; outline:none; }
+  input[type=email]:focus { border-color:var(--bleu); box-shadow:0 0 0 4px rgba(0,63,176,.15); }
+  button { width:100%; margin-top:14px; font:inherit; font-size:17px; font-weight:800; color:#fff; background:var(--bleu); border:0;
+    border-radius:14px; padding:17px; cursor:pointer; box-shadow:0 8px 18px rgba(0,63,176,.35); }
+  button:active { transform:translateY(1px); }
+  .accord { display:flex; gap:10px; align-items:flex-start; margin-top:14px; font-size:12.5px; line-height:1.45; color:#5B6580; }
+  .accord input { margin-top:2px; width:18px; height:18px; accent-color:var(--bleu); flex:none; }
+  button:disabled { opacity:.7; }
+  [hidden] { display:none !important; }
+  .erreur { margin-top:12px; color:#B00020; font-size:14px; font-weight:600; }
+  .erreur a { color:var(--bleu); }
+  .merci { text-align:center; padding:8px 0 4px; }
+  .coche { width:64px; height:64px; border-radius:50%; background:var(--bleu); color:#fff; font-size:34px; font-weight:900;
+    display:flex; align-items:center; justify-content:center; margin:6px auto 14px; }
+  .merci h2 { font-size:22px; font-weight:900; margin-bottom:10px; }
+  .merci p { font-size:15px; line-height:1.55; color:#3A4560; font-weight:500; }
+  .lien-yt { display:inline-block; margin-top:18px; color:var(--bleu); font-weight:800; font-size:15px; }
+  footer {text-align:center; color:#fff; padding:26px 20px 34px; font-size:13px; font-weight:600; opacity:.9; line-height:1.6; }
+  footer strong { font-weight:800; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header><img src="logo-blanc.png" alt=""><span>JEUNESSE MÉDIA</span></header>
+  <div class="photo" role="img" aria-label="Salah en micro-trottoir avec le micro Jeunesse Média"></div>
+
+  <main class="carte">
+    <span class="badge">Newsletter gratuite · chaque lundi</span>
+    <h1>L'actu de la semaine, expliquée en <mark>5&nbsp;minutes</mark>.</h1>
+    <p class="intro">Chaque lundi à midi, l'essentiel dans ta boîte mail : les faits, sourcés, sans prise de tête. Tu te fais ton avis.</p>
+    <ul>
+      <li><b>1</b>Les infos clés de la semaine, résumées simplement</li>
+      <li><b>2</b>Nos nouvelles vidéos et l'épisode du podcast</li>
+      <li><b>3</b>Gratuit, et désinscription en un clic</li>
+    </ul>
+    <form id="inscription">
+      <label class="champ" for="email">Ton adresse e-mail</label>
+      <input id="email" name="email" type="email" placeholder="prenom@exemple.fr" autocomplete="email" maxlength="255" required>
+      <button type="submit" id="bouton">Je m'inscris gratuitement</button>
+      <label class="accord"><input type="checkbox" id="accord" required> J'accepte de recevoir la newsletter de Jeunesse Média par e-mail. Je peux me désinscrire à tout moment.</label>
+      <p class="erreur" id="erreur" hidden>Oups, l'inscription n'est pas passée. <a href="https://1tykv.mjt.lu/wgt/1tykv/sskh/form?c=42ed5e70">Réessaie ici</a>.</p>
+    </form>
+    <div class="merci" id="merci" hidden>
+      <div class="coche">✓</div>
+      <h2>C'est fait, tu es inscrit·e&nbsp;!</h2>
+      <p>Rendez-vous lundi à midi dans ta boîte mail. Pense à vérifier tes spams la première fois.</p>
+      <a class="lien-yt" href="https://www.youtube.com/@Media_Jeunesse?sub_confirmation=1">En attendant, nos vidéos sur YouTube</a>
+    </div>
+  </main>
+<script>
+  // Inscription envoyée au formulaire Mailjet n° 84379 (liste « Abonnés newsletter »).
+  document.getElementById('inscription').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var b = document.getElementById('bouton');
+    b.disabled = true; b.textContent = 'Inscription…';
+    fetch('https://1tykv.mjt.lu/wgt/1tykv/sskh/subscribe?c=d38c4087', {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify({ Email: document.getElementById('email').value.trim(), Fields: [] })
+    }).then(function () {
+      document.getElementById('inscription').hidden = true;
+      document.querySelector('.intro').hidden = true;
+      document.querySelector('.carte ul').hidden = true;
+      document.getElementById('merci').hidden = false;
+    }).catch(function () {
+      b.disabled = false; b.textContent = "Je m'inscris gratuitement";
+      document.getElementById('erreur').hidden = false;
+    });
+  });
+</script>
+
+  <footer>Média indépendant · <strong>@jeunesse_media_</strong><br>Actualité, micro-trottoirs, podcasts</footer>
+</div>
+</body>
+</html>
